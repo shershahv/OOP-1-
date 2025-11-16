@@ -1,8 +1,9 @@
 from main import Account
 
 class SavingsAccount(Account):
-    def __init__(self,account_number, owner_name, balance,):
-        super().__init__(account_number,owner_name,balance)
+    def __init__(self, owner_name, balance,interest_rate):
+        super().__init__(owner_name,balance)
+        self.interest_rate = interest_rate
 
     def deposit(self, amount):
         if amount > 0:
@@ -17,10 +18,10 @@ class SavingsAccount(Account):
           self._balance -= amount
           self.record_transactions("withdraw", amount=amount)
        else:
-          print("not enough")
+          print("Balance not enough")
+
+    def apply_interest(self):
+       interest = self._balance * (self.interest_rate/100)
+       self._balance += interest
 
 
-sv_account = SavingsAccount(2323,"shersha",233)
-
-sv_account.deposit(2500
-                   )
